@@ -18,6 +18,7 @@ import AdminProfile from '../Pages/AdminProfile';
 import PaymentSuccess from '../Pages/PaymentSuccess';
 import PrivateRoute from '../Provider/PrivateRoute';
 import MakeAnnouncement from '../Pages/MakeAnnouncement';
+import ErrorPage from '../Pages/ErrorPage';
 
 export const router = createBrowserRouter([
   {
@@ -67,6 +68,12 @@ export const router = createBrowserRouter([
           <PaymentSuccess />
         </PrivateRoute>
       },
+
+      {
+        path: '/*',
+        element:<ErrorPage></ErrorPage>
+      }
+      ,
       {
         path: '/dashboard',
         element: <PrivateRoute>

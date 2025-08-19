@@ -1,16 +1,43 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router";
+import { FaArrowUp, FaArrowDown, FaFire } from "react-icons/fa";
+
 
 const AllPosts = ({ posts, page, setPage, totalPages }) => {
+  const [sortedPosts, setSortedPosts] = useState([]);
+  const [sortOrder, setSortOrder] = useState("desc"); // default: newest first
+
+  useEffect(() => {
+    if (posts) {
+      const sorted = [...posts].sort((a, b) => {
+        if (sortOrder === "asc") {
+          return new Date(a.createdAt) - new Date(b.createdAt);
+        } else {
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        }
+      });
+      setSortedPosts(sorted);
+    }
+  }, [posts, sortOrder]);
+
   const calculateVoteDiff = (post) => post.upVote - post.downVote;
 
   return (
-    <div className="mt-20 px-4  w-11/12 mx-auto">
-      <h2 className="text-2xl font-bold mb-6 text-black ">
-        All Posts
-      </h2>
+    <div className="mt-20 px-4 w-11/12 mx-auto">
+      <div className="flex justify-between items-center mb-6">
+        <h2 className="text-2xl font-bold text-black">All Posts</h2>
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          className="input input-bordered w-48"
+        >
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
+        </select>
+      </div>
 
       <div className="grid gap-6">
-        {posts?.map((post, index) => (
+        {sortedPosts?.map((post, index) => (
           <div
             key={index}
             className="bg-black shadow-lg rounded-xl p-5 flex flex-col md:flex-row gap-4 border border-gray-800 hover:border-[#5EEAD4] transition-all"
@@ -29,18 +56,14 @@ const AllPosts = ({ posts, page, setPage, totalPages }) => {
                     className="w-8 h-8 rounded-full border border-[#5EEAD4]"
                     alt="author"
                   />
-                  <span className="font-medium text-white">
-                    {post.author.name}
-                  </span>
+                  <span className="font-medium text-white">{post.author.name}</span>
                   <span className="text-sm text-gray-400">
                     · {new Date(post.createdAt).toLocaleDateString()}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="text-lg font-semibold text-white">
-                  {post.title}
-                </h3>
+                <h3 className="text-lg font-semibold text-white">{post.title}</h3>
 
                 {/* Tags */}
                 <div className="flex gap-2 flex-wrap mt-3">
@@ -56,13 +79,16 @@ const AllPosts = ({ posts, page, setPage, totalPages }) => {
               </div>
 
               {/* Post stats */}
-              <div className="flex justify-between items-center mt-4 text-sm text-gray-400">
-                <span>💬 {post.commentCount} comments</span>
-                <span>
-                  ⬆️ {post.upVote} | ⬇️ {post.downVote} = 🔥{" "}
-                  {calculateVoteDiff(post)}
-                </span>
-              </div>
+
+<div className="flex justify-between items-center mt-4 text-sm text-gray-400">
+  <span>💬 {post.commentCount} comments</span>
+  <span className="flex items-center gap-2">
+    <FaArrowUp className="text-green-400" /> {post.upVote} | 
+    <FaArrowDown className="text-red-500" /> {post.downVote} = 
+    <FaFire className="text-yellow-400" /> {calculateVoteDiff(post)}
+  </span>
+</div>
+
 
               {/* See full post */}
               <div className="mt-4">
