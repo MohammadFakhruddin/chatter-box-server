@@ -1,7 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import MainLayout from '../Layout/MainLayout';
 import Home from '../Pages/Home';
-import MakeAnnouncement from '../Component/MakeAnnouncement';
 import AuthLayout from '../Layout/AuthLayout';
 import Login from '../Pages/Login';
 import Register from '../Pages/Register';
@@ -18,6 +17,7 @@ import ReportedActivities from '../Pages/ReportedActivities';
 import AdminProfile from '../Pages/AdminProfile';
 import PaymentSuccess from '../Pages/PaymentSuccess';
 import PrivateRoute from '../Provider/PrivateRoute';
+import MakeAnnouncement from '../Pages/MakeAnnouncement';
 
 export const router = createBrowserRouter([
   {
