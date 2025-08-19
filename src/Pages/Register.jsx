@@ -18,25 +18,19 @@ const Register = () => {
   const onSubmit = async (data) => {
     setError('');
     try {
-      // Create user
       const result = await createUser(data.email, data.password);
-      const createdUser = result.user;
-      console.log(createdUser);
-
-      // Update user profile
       await updateUser({
         displayName: data.name,
         photoURL: data.photoURL,
       });
 
-      // Save user in DB
       const userData = {
         name: data.name,
         email: data.email,
         photoURL: data.photoURL,
         role: 'user',
       };
-      await axios.post('https://chatter-box-server-three.vercel.app/users', userData);
+      await axios.post('http://localhost:5000/users', userData);
 
       toast.success('🎉 Registration Successful!');
       navigate(from);
@@ -48,56 +42,65 @@ const Register = () => {
   };
 
   return (
-    <div className="card bg-white w-full mx-auto my-20 max-w-sm shrink-0 shadow-2xl">
-      <form onSubmit={handleSubmit(onSubmit)} className="card-body">
-        <h1 className="text-3xl text-center text-accent font-bold">Register</h1>
-        <fieldset className="fieldset">
+    <div className="flex justify-center items-center min-h-screen bg-gray-50">
+      <div className="w-full max-w-md bg-white p-8 rounded-2xl shadow-xl">
+        <h1 className="text-3xl font-bold text-center text-black mb-6">Register</h1>
 
-          <label className="label">Name</label>
-          <input
-            {...register('name', { required: true })}
-            type="text"
-            className="input"
-            placeholder="Your name"
-          />
-          {errors.name && <p className="text-red-600">Name is required.</p>}
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <div>
+            <label className="block text-gray-700 font-semibold mb-1">Name</label>
+            <input
+              {...register('name', { required: true })}
+              placeholder="Your name"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5EEAD4] text-black"
+            />
+            {errors.name && <p className="text-red-600 text-sm mt-1">Name is required.</p>}
+          </div>
 
-          <label className="label">Photo URL</label>
-          <input
-            {...register('photoURL', { required: true })}
-            type="text"
-            className="input"
-            placeholder="https://your-photo-url"
-          />
-          {errors.photoURL && <p className="text-red-600">Photo URL is required.</p>}
+          <div>
+            <label className="block text-gray-700 font-semibold mb-1">Photo URL</label>
+            <input
+              {...register('photoURL', { required: true })}
+              placeholder="https://your-photo-url"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5EEAD4] text-black"
+            />
+            {errors.photoURL && <p className="text-red-600 text-sm mt-1">Photo URL is required.</p>}
+          </div>
 
-          <label className="label">Email</label>
-          <input
-            {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
-            type="email"
-            className="input"
-            placeholder="Email"
-          />
-          {errors.email && <p className="text-red-600">Valid email is required.</p>}
+          <div>
+            <label className="block text-gray-700 font-semibold mb-1">Email</label>
+            <input
+              {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
+              type="email"
+              placeholder="Email"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5EEAD4] text-black"
+            />
+            {errors.email && <p className="text-red-600 text-sm mt-1">Valid email is required.</p>}
+          </div>
 
           <ShowHidePassword register={register} errors={errors} />
 
-          {error && <p className="text-red-600 mt-2">{error}</p>}
+          {error && <p className="text-red-600 text-sm mt-1">{error}</p>}
 
-          <button type="submit" className="btn btn-primary hover:btn-secondary mt-4">Register</button>
+          <button
+            type="submit"
+            className="w-full bg-[#5EEAD4] text-black font-semibold py-2 rounded-lg hover:bg-black hover:text-white transition-all mt-2"
+          >
+            Register
+          </button>
 
-          <p className="text-center font-bold my-2 text-primary">OR</p>
+          <p className="text-center font-bold text-gray-500 my-2">OR</p>
 
           <GoogleSignIn />
 
-          <p className="mt-3">
+          <p className="text-center text-gray-600 mt-4">
             Already have an account?{' '}
-            <Link className="text-primary font-semibold hover:text-secondary" to={'/auth/login'}>
+            <Link className="text-[#5EEAD4] font-semibold hover:text-black" to="/auth/login">
               Login
             </Link>
           </p>
-        </fieldset>
-      </form>
+        </form>
+      </div>
     </div>
   );
 };

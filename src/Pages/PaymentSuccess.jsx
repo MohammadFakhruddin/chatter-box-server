@@ -13,7 +13,7 @@ const PaymentSuccess = () => {
   useEffect(() => {
     if (userId && user?.email) {
       axios
-        .patch(`https://chatter-box-server-three.vercel.app/users/${user.email}/make-member`)
+        .patch(`http://localhost:5000/users/${user.email}/make-member`)
         .then(() => {
           toast.success("You're now a Gold Member!"); 
           navigate("/");

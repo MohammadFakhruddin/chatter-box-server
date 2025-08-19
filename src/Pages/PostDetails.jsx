@@ -17,14 +17,14 @@ const PostDetails = () => {
 
   useEffect(() => {
     axios
-      .get(`https://chatter-box-server-three.vercel.app/posts/${id}`)
+      .get(`http://localhost:5000/posts/${id}`)
       .then((res) => setPost(res.data))
       .catch(() => toast.error("Failed to load post"));
   }, [id, reload]);
 
   useEffect(() => {
     axios
-      .get(`https://chatter-box-server-three.vercel.app/comments/${id}`)
+      .get(`http://localhost:5000/comments/${id}`)
       .then((res) => setComments(res.data))
       .catch(() => toast.error("Failed to load comments"));
   }, [id, reload]);
@@ -32,7 +32,7 @@ const PostDetails = () => {
   const handleUpvote = () => {
     if (!user) return toast("Login to vote!", { icon: "⚠️" });
     axios
-      .patch(`https://chatter-box-server-three.vercel.app/posts/${id}/upvote?email=${user.email}`)
+      .patch(`http://localhost:5000/posts/${id}/upvote?email=${user.email}`)
       .then(() => {
         toast.success("Upvoted!");
         setReload(!reload);
@@ -43,7 +43,7 @@ const PostDetails = () => {
   const handleDownvote = () => {
     if (!user) return toast("Login to vote!", { icon: "⚠️" });
     axios
-      .patch(`https://chatter-box-server-three.vercel.app/posts/${id}/downvote?email=${user.email}`)
+      .patch(`http://localhost:5000/posts/${id}/downvote?email=${user.email}`)
       .then(() => {
         toast.success("Downvoted!");
         setReload(!reload);
@@ -56,7 +56,7 @@ const PostDetails = () => {
     if (!commentText.trim()) return toast("Comment cannot be empty!", { icon: "⚠️" });
 
     axios
-      .post(`https://chatter-box-server-three.vercel.app/comments`, {
+      .post(`http://localhost:5000/comments`, {
         postId: id,
         commenterEmail: user.email,
         commenterName: user.displayName,

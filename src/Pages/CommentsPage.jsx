@@ -12,7 +12,7 @@ const CommentsPage = () => {
 
   useEffect(() => {
     axios
-      .get(`https://chatter-box-server-three.vercel.app/comments/${id}`)
+      .get(`http://localhost:5000/comments/${id}`)
       .then((res) => setComments(res.data))
       .catch((err) => console.error("Failed to fetch comments:", err));
   }, [id]);
@@ -26,7 +26,7 @@ const CommentsPage = () => {
     if (!feedback) return;
 
     try {
-      await axios.patch(`https://chatter-box-server-three.vercel.app/comments/${commentId}/report`, { feedback });
+      await axios.patch(`http://localhost:5000/comments/${commentId}/report`, { feedback });
       setReportedComments(new Set(reportedComments).add(commentId));
     } catch (err) {
       console.error("Report failed:", err);

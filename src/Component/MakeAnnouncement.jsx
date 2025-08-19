@@ -22,7 +22,7 @@ const MakeAnnouncement = () => {
         createdAt: new Date().toISOString(), // ✅ Add current date
       };
 
-      await axios.post("https://chatter-box-server-three.vercel.app/announcements", announcementData);
+      await axios.post("http://localhost:5000/announcements", announcementData);
       alert("✅ Announcement made successfully!");
       setFormData({ authorImage: "", authorName: "", title: "", description: "" });
     } catch (err) {
@@ -31,8 +31,8 @@ const MakeAnnouncement = () => {
   };
 
   return (
-    <section className="max-w-xl mx-auto my-8 px-4">
-      <h2 className="text-2xl font-bold mb-4">📢 Make Announcement</h2>
+    <section className="mx-auto my-8 px-4">
+      <h2 className="text-2xl font-bold  text-black mb-4">Make Announcement</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
           type="text"

@@ -22,7 +22,7 @@ const GoogleSignIn = () => {
       };
 
       // ✅ Save user to backend
-      await axios.post('https://chatter-box-server-three.vercel.app/users', userData);
+      await axios.post('http://localhost:5000/users', userData);
 
       navigate('/');
     } catch (error) {

@@ -9,7 +9,7 @@ const ReportedActivities = () => {
 
   const fetchReports = async () => {
     try {
-      const res = await axios.get("https://chatter-box-server-three.vercel.app/reported-comments");
+      const res = await axios.get("http://localhost:5000/reported-comments");
       setReportedComments(res.data || []);
     } catch (err) {
       console.error("Failed to load reports:", err);
@@ -23,7 +23,7 @@ const ReportedActivities = () => {
 
   const handleResolve = async (id) => {
     try {
-      await axios.patch(`https://chatter-box-server-three.vercel.app/comments/${id}/resolve-report`);
+      await axios.patch(`http://localhost:5000/comments/${id}/resolve-report`);
       toast.success("✅ Comment report resolved.");
       fetchReports();
     } catch (err) {
@@ -34,19 +34,22 @@ const ReportedActivities = () => {
 
 
 
-// Make sure this is set globally somewhere like in AuthProvider
-axios.defaults.withCredentials = true;
-
 const handleDelete = async (id) => {
   const confirmDelete = window.confirm("Are you sure you want to delete this comment?");
   if (!confirmDelete) return;
 
   try {
-    const response = await axios.delete(`https://chatter-box-server-three.vercel.app/comments/${id}`);
+    const token = localStorage.getItem('token');
+    const response = await axios.delete(`http://localhost:5000/comments/${id}`, {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
     
+
     if (response.data?.success) {
       toast.success("🗑️ Comment deleted successfully.");
-      fetchReports(); // Refresh the list if applicable
+      fetchReports();
     } else {
       toast.error("❌ Could not delete comment.");
     }
@@ -55,6 +58,7 @@ const handleDelete = async (id) => {
     toast.error("❌ Failed to delete comment.");
   }
 };
+
 
 
   return (

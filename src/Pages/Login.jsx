@@ -29,38 +29,49 @@ const Login = () => {
   };
 
   return (
-    <div className="card bg-white w-full mx-auto my-20 max-w-sm shrink-0 shadow-2xl">
-      <form onSubmit={handleSubmit(onSubmit)} className="card-body">
-        <h1 className="text-3xl text-center text-accent font-bold">Login now!</h1>
-        <fieldset className="fieldset">
+    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
+      <div className="bg-white shadow-2xl rounded-xl w-full max-w-md p-8">
+        <h1 className="text-3xl font-bold text-black text-center mb-6">Login</h1>
 
-          <label className="label">Email</label>
-          <input
-            {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
-            type="email"
-            className="input"
-            placeholder="Email"
-          />
-          {errors.email && <p className="text-red-600">Valid email is required.</p>}
+        <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          {/* Email */}
+          <div>
+            <label className="block text-gray-700 font-semibold mb-1">Email</label>
+            <input
+              {...register('email', { required: true, pattern: /^\S+@\S+$/i })}
+              type="email"
+              placeholder="Enter your email"
+              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#5EEAD4] text-black"
+            />
+            {errors.email && <p className="text-red-600 mt-1 text-sm">Valid email is required.</p>}
+          </div>
 
+          {/* Password */}
           <ShowHidePassword register={register} errors={errors} />
 
-          {error && <p className="text-red-600 mt-2">{error}</p>}
+          {error && <p className="text-red-600 mt-1 text-sm">{error}</p>}
 
-          <button type="submit" className="btn btn-primary hover:btn-secondary mt-4">Login</button>
+          {/* Submit Button */}
+          <button
+            type="submit"
+            className="w-full py-2 bg-[#5EEAD4] hover:bg-black hover:text-white text-black font-semibold rounded-lg transition-all"
+          >
+            Login
+          </button>
 
-          <p className="text-center font-bold my-2 text-primary">OR</p>
+          <p className="text-center font-semibold my-2 text-gray-500">OR</p>
 
+          {/* Google Sign In */}
           <GoogleSignIn />
 
-          <p className="mt-3">
+          <p className="text-center mt-4 text-gray-700">
             Don't have an account?{' '}
-            <Link className="text-primary font-semibold hover:text-secondary" to={'/auth/register'}>
+            <Link className="text-[#5EEAD4] font-semibold hover:text-black" to={'/auth/register'}>
               Sign Up
             </Link>
           </p>
-        </fieldset>
-      </form>
+        </form>
+      </div>
     </div>
   );
 };

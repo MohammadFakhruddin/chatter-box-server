@@ -28,7 +28,7 @@ const AddPost = () => {
   useEffect(() => {
     if (user?.email) {
       axios
-        .get(`https://chatter-box-server-three.vercel.app/posts/count/${user.email}`)
+        .get(`http://localhost:5000/posts/count/${user.email}`)
         .then((res) => {
           setPostCount(res.data.count);
           setLoading(false);
@@ -60,7 +60,7 @@ const AddPost = () => {
     };
 
     try {
-      await axios.post("https://chatter-box-server-three.vercel.app/posts", postData);
+      await axios.post("http://localhost:5000/posts", postData);
       toast.success("✅ Post added successfully!");
       navigate("/dashboard/myposts");
     } catch (err) {

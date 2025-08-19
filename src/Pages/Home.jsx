@@ -16,7 +16,7 @@ const Home = () => {
 
   const fetchPosts = async () => {
     try {
-      const res = await axios.get("https://chatter-box-server-three.vercel.app/posts", {
+      const res = await axios.get("http://localhost:5000/posts", {
         params: {
           page,
             size: 4,
@@ -38,7 +38,7 @@ const Home = () => {
 
   const fetchAnnouncements = async () => {
   try {
-    const res = await axios.get("https://chatter-box-server-three.vercel.app/announcements");
+    const res = await axios.get("http://localhost:5000/announcements");
     setAnnouncements(res.data);
   } catch (err) {
     console.error("Error loading announcements", err);
